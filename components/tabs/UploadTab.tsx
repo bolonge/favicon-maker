@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, DragEvent, ChangeEvent } from 'react'
+import { useRef, useState, useEffect, DragEvent, ChangeEvent } from 'react'
 import { drawImageToCanvas } from '../../lib/canvasUtils'
 
 interface UploadTabProps {
@@ -12,9 +12,15 @@ const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/svg+xml', 'image/webp'
 export default function UploadTab({ onCanvasReady }: UploadTabProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const mountedRef = useRef(true)
   const [dragOver, setDragOver] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
+
+  // Fix 2: track mounted state so we don't setState after unmount
+  useEffect(() => {
+    return () => { mountedRef.current = false }
+  }, [])
 
   function processFile(file: File) {
     setError(null)
@@ -25,16 +31,18 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
     setFileName(file.name)
     const url = URL.createObjectURL(file)
     const img = new Image()
+    let revoked = false
+    const revoke = () => { if (!revoked) { revoked = true; URL.revokeObjectURL(url) } }
     img.onload = () => {
       const canvas = canvasRef.current
-      if (!canvas) return
+      if (!canvas || !mountedRef.current) { revoke(); return }
       drawImageToCanvas(img, canvas, 48)
       onCanvasReady(canvas)
-      URL.revokeObjectURL(url)
+      revoke()
     }
     img.onerror = () => {
-      setError('Failed to load image.')
-      URL.revokeObjectURL(url)
+      if (mountedRef.current) setError('Failed to load image.')
+      revoke()
     }
     img.src = url
   }
@@ -74,6 +82,10 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
             : 'border-gray-300 bg-gray-50 dark:border-gray-600 dark:bg-gray-900'
           }`}
         onClick={() => inputRef.current?.click()}
+        tabIndex={0}
+        role="button"
+        aria-label="Upload image — drag and drop or press Enter to browse"
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click() } }}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

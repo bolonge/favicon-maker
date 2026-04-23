@@ -74,6 +74,18 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
     }
   }
 
+  // Fix 1: catch mouseup when pointer leaves browser window
+  useEffect(() => {
+    function handleWindowMouseUp() {
+      if (!isDrawing.current) return
+      isDrawing.current = false
+      const canvas = canvasRef.current
+      if (canvas) onCanvasReady(canvas)
+    }
+    window.addEventListener('mouseup', handleWindowMouseUp)
+    return () => window.removeEventListener('mouseup', handleWindowMouseUp)
+  }, [onCanvasReady])
+
   function handleClear() {
     const canvas = canvasRef.current
     if (!canvas) return
