@@ -50,6 +50,10 @@ function writeUint32LE(view: DataView, offset: number, value: number): void {
  *   PNG data for each size (variable)
  */
 export function generateIco(sourceCanvas: HTMLCanvasElement): Blob {
+  if (sourceCanvas.width === 0 || sourceCanvas.height === 0) {
+    throw new Error('Source canvas has zero dimensions')
+  }
+
   const sizes = [16, 32, 48]
   const pngDataArrays = sizes.map((s) => resizeToBytes(sourceCanvas, s))
 
@@ -89,8 +93,8 @@ export function generateIco(sourceCanvas: HTMLCanvasElement): Blob {
     view.setUint8(entryOffset + 2, 0)
     // Reserved (must be 0)
     view.setUint8(entryOffset + 3, 0)
-    // Color planes
-    writeUint16LE(view, entryOffset + 4, 1)
+    // Color planes (0 for PNG-embedded ICO)
+    writeUint16LE(view, entryOffset + 4, 0)
     // Bits per pixel (32 for RGBA PNG)
     writeUint16LE(view, entryOffset + 6, 32)
     // Size of image data in bytes

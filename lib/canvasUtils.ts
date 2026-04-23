@@ -19,6 +19,10 @@ export function drawImageToCanvas(
   const imgW = img.naturalWidth
   const imgH = img.naturalHeight
 
+  if (imgW === 0 || imgH === 0) {
+    throw new Error('Image has not loaded or has zero dimensions')
+  }
+
   // Scale so the image covers the square (center-crop / object-fit: cover)
   const scale = Math.max(size / imgW, size / imgH)
   const scaledW = imgW * scale
