@@ -103,8 +103,8 @@ export default function TextTab({ onCanvasReady }: TextTabProps) {
       <canvas ref={canvasRef} width={48} height={48} className="hidden" />
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Text <span className="text-gray-400 font-normal">(max 3 chars recommended)</span>
+        <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+          Text <span className="text-neutral-400 font-normal">(max 3 chars recommended)</span>
         </label>
         <input
           type="text"
@@ -112,12 +112,12 @@ export default function TextTab({ onCanvasReady }: TextTabProps) {
           onChange={handleTextChange}
           placeholder="e.g. Fav"
           maxLength={5}
-          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-600 dark:bg-neutral-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-neutral-400"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Font</label>
+        <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Font</label>
         <div className="flex gap-2">
           {(['sans', 'serif', 'mono'] as FontOption[]).map((f) => (
             <button
@@ -126,8 +126,8 @@ export default function TextTab({ onCanvasReady }: TextTabProps) {
               onClick={() => handleFontChange(f)}
               className={`flex-1 rounded-md border px-3 py-1.5 text-sm transition-colors
                 ${font === f
-                  ? 'border-blue-500 bg-blue-600 text-white'
-                  : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+                  ? 'border-neutral-900 bg-neutral-900 text-white'
+                  : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
                 }`}
               style={{ fontFamily: FONT_MAP[f] }}
             >
@@ -139,7 +139,7 @@ export default function TextTab({ onCanvasReady }: TextTabProps) {
 
       <div className="flex gap-4">
         <div className="flex flex-col gap-1">
-          <label htmlFor="fg-color" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <label htmlFor="fg-color" className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
             Foreground
           </label>
           <div className="flex items-center gap-2">
@@ -148,14 +148,14 @@ export default function TextTab({ onCanvasReady }: TextTabProps) {
               type="color"
               value={fgColor}
               onChange={handleFgChange}
-              className="h-9 w-12 cursor-pointer rounded border border-gray-300 p-0.5 dark:border-gray-600"
+              className="h-9 w-12 cursor-pointer rounded border border-neutral-300 p-0.5 dark:border-neutral-600"
             />
-            <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">{fgColor}</span>
+            <span className="text-sm text-neutral-500 dark:text-neutral-400 font-mono">{fgColor}</span>
           </div>
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="bg-color" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <label htmlFor="bg-color" className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
             Background
           </label>
           <div className="flex items-center gap-2">
@@ -164,9 +164,9 @@ export default function TextTab({ onCanvasReady }: TextTabProps) {
               type="color"
               value={bgColor}
               onChange={handleBgChange}
-              className="h-9 w-12 cursor-pointer rounded border border-gray-300 p-0.5 dark:border-gray-600"
+              className="h-9 w-12 cursor-pointer rounded border border-neutral-300 p-0.5 dark:border-neutral-600"
             />
-            <span className="text-sm text-gray-500 dark:text-gray-400 font-mono">{bgColor}</span>
+            <span className="text-sm text-neutral-500 dark:text-neutral-400 font-mono">{bgColor}</span>
           </div>
         </div>
       </div>

@@ -78,8 +78,8 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
         onDragLeave={handleDragLeave}
         className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-10 transition-colors cursor-pointer
           ${dragOver
-            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950'
-            : 'border-gray-300 bg-gray-50 dark:border-gray-600 dark:bg-gray-900'
+            ? 'border-neutral-400 bg-neutral-100 dark:bg-neutral-800'
+            : 'border-neutral-200 bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-950'
           }`}
         onClick={() => inputRef.current?.click()}
         tabIndex={0}
@@ -89,7 +89,7 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-10 w-10 text-gray-400"
+          className="h-10 w-10 text-neutral-400"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -97,17 +97,17 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
         </svg>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {dragOver ? 'Drop image here' : 'Drag & drop an image here'}
         </p>
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); inputRef.current?.click() }}
-          className="rounded-md bg-blue-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+          className="rounded-md bg-neutral-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-neutral-700 transition-colors"
         >
           Browse file
         </button>
-        <p className="text-xs text-gray-400">PNG, JPG, SVG, WebP</p>
+        <p className="text-xs text-neutral-400">PNG, JPG, SVG, WebP</p>
         <input
           ref={inputRef}
           type="file"
@@ -118,7 +118,7 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
       </div>
 
       {fileName && !error && (
-        <p className="text-sm text-gray-600 dark:text-gray-400">
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
           Loaded: <span className="font-medium">{fileName}</span>
         </p>
       )}

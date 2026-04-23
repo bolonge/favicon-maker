@@ -119,7 +119,7 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
             imageRendering: 'pixelated',
             cursor: eraser ? 'cell' : 'crosshair',
           }}
-          className="border border-gray-300 dark:border-gray-600 block"
+          className="border border-neutral-300 dark:border-neutral-600 block"
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -138,12 +138,12 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
       <div className="flex flex-wrap items-center gap-3">
         {/* Color picker */}
         <div className="flex items-center gap-2">
-          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Color</label>
+          <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Color</label>
           <input
             type="color"
             value={color}
             onChange={(e) => { setColor(e.target.value); setEraser(false) }}
-            className="h-9 w-12 cursor-pointer rounded border border-gray-300 p-0.5 dark:border-gray-600"
+            className="h-9 w-12 cursor-pointer rounded border border-neutral-300 p-0.5 dark:border-neutral-600"
           />
         </div>
 
@@ -153,8 +153,8 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
           onClick={() => setEraser((v) => !v)}
           className={`rounded-md border px-3 py-1.5 text-sm transition-colors
             ${eraser
-              ? 'border-orange-500 bg-orange-500 text-white'
-              : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+              ? 'border-neutral-900 bg-neutral-900 text-white'
+              : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
             }`}
         >
           {eraser ? 'Eraser ON' : 'Eraser'}
@@ -166,8 +166,8 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
           onClick={() => setShowGrid((v) => !v)}
           className={`rounded-md border px-3 py-1.5 text-sm transition-colors
             ${showGrid
-              ? 'border-purple-500 bg-purple-600 text-white'
-              : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+              ? 'border-neutral-900 bg-neutral-900 text-white'
+              : 'border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
             }`}
         >
           {showGrid ? 'Grid ON' : 'Grid'}
@@ -177,7 +177,7 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
         <button
           type="button"
           onClick={handleClear}
-          className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+          className="rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
         >
           Clear
         </button>
