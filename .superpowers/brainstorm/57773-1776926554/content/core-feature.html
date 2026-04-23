@@ -1,0 +1,33 @@
+<h2>파비콘을 어떻게 만들 수 있게 할까요?</h2>
+<p class="subtitle">사용자가 파비콘을 생성하는 핵심 방식을 골라주세요 (복수 선택 가능)</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="upload" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>이미지 업로드</h3>
+      <p>PNG/JPG/SVG 파일을 올리면 파비콘 크기로 변환 · 자르기</p>
+    </div>
+  </div>
+  <div class="option" data-choice="text" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>텍스트 / 이니셜</h3>
+      <p>글자, 폰트, 배경색을 골라 텍스트 기반 파비콘 생성</p>
+    </div>
+  </div>
+  <div class="option" data-choice="emoji" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>이모지</h3>
+      <p>이모지 하나를 골라 즉시 파비콘으로 변환</p>
+    </div>
+  </div>
+  <div class="option" data-choice="canvas" onclick="toggleSelect(this)">
+    <div class="letter">D</div>
+    <div class="content">
+      <h3>직접 그리기 (Canvas)</h3>
+      <p>간단한 픽셀 에디터 / 드로잉 캔버스로 직접 그리기</p>
+    </div>
+  </div>
+</div>

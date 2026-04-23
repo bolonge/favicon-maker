@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 
 interface PreviewProps {
   sourceCanvas: HTMLCanvasElement | null
+  version: number
 }
 
 const SIZES = [16, 32, 48] as const
@@ -123,7 +124,7 @@ function BrowserTabPreview({ canvasRef, hasSource }: BrowserTabPreviewProps) {
   )
 }
 
-export default function Preview({ sourceCanvas }: PreviewProps) {
+export default function Preview({ sourceCanvas, version }: PreviewProps) {
   const ref16 = useRef<HTMLCanvasElement | null>(null)
   const ref32 = useRef<HTMLCanvasElement | null>(null)
   const ref48 = useRef<HTMLCanvasElement | null>(null)
@@ -145,7 +146,8 @@ export default function Preview({ sourceCanvas }: PreviewProps) {
 
     const tabTarget = tabRef.current
     if (tabTarget) drawToCanvas(sourceCanvas, tabTarget, 16)
-  }, [sourceCanvas])
+  // version forces re-run when canvas content changes with same DOM reference
+  }, [sourceCanvas, version])
 
   const hasSource = sourceCanvas !== null
 

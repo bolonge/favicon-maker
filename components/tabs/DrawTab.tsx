@@ -16,6 +16,9 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
   const [eraser, setEraser] = useState(false)
   const [showGrid, setShowGrid] = useState(false)
   const isDrawing = useRef(false)
+  // Refs so paintPixel always reads current tool state without stale closures
+  const colorRef = useRef(color)
+  const eraserRef = useRef(eraser)
 
   // Initialize canvas on mount
   useEffect(() => {
@@ -45,7 +48,7 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const { x, y } = getPixelPos(e)
-    ctx.fillStyle = eraser ? '#ffffff' : color
+    ctx.fillStyle = eraserRef.current ? '#ffffff' : colorRef.current
     ctx.fillRect(x, y, 1, 1)
   }
 
@@ -142,7 +145,7 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
           <input
             type="color"
             value={color}
-            onChange={(e) => { setColor(e.target.value); setEraser(false) }}
+            onChange={(e) => { colorRef.current = e.target.value; eraserRef.current = false; setColor(e.target.value); setEraser(false) }}
             className="h-9 w-12 cursor-pointer rounded border border-neutral-300 p-0.5 dark:border-neutral-600"
           />
         </div>
@@ -150,7 +153,7 @@ export default function DrawTab({ onCanvasReady }: DrawTabProps) {
         {/* Eraser toggle */}
         <button
           type="button"
-          onClick={() => setEraser((v) => !v)}
+          onClick={() => setEraser((v) => { eraserRef.current = !v; return !v })}
           className={`rounded-md border px-3 py-1.5 text-sm transition-colors
             ${eraser
               ? 'border-neutral-900 bg-neutral-900 text-white'

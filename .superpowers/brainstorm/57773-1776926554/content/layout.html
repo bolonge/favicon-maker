@@ -1,0 +1,77 @@
+<h2>전체 레이아웃 구조</h2>
+<p class="subtitle">단일 페이지 — 탭으로 생성 방식 전환, 오른쪽에 실시간 미리보기</p>
+
+<div class="mockup" style="max-width:860px;margin:0 auto">
+  <div class="mockup-header">faviconmaker.app</div>
+  <div class="mockup-body" style="padding:0">
+
+    <!-- Nav -->
+    <div style="border-bottom:1px solid #e5e7eb;padding:16px 24px;display:flex;align-items:center;gap:8px">
+      <div style="width:28px;height:28px;background:#111;border-radius:6px"></div>
+      <span style="font-weight:700;font-size:15px">Favicon Maker</span>
+    </div>
+
+    <!-- Hero -->
+    <div style="text-align:center;padding:32px 24px 24px">
+      <h3 style="font-size:22px;margin:0 0 6px">Make a favicon in seconds</h3>
+      <p style="color:#6b7280;margin:0;font-size:13px">Upload, type, pick an emoji, or draw — download as .ico instantly</p>
+    </div>
+
+    <!-- Main: 탭 + 미리보기 -->
+    <div style="display:flex;gap:24px;padding:0 24px 32px">
+
+      <!-- Left: 탭 패널 -->
+      <div style="flex:1;min-width:0">
+        <!-- 탭 -->
+        <div style="display:flex;gap:2px;border-bottom:2px solid #e5e7eb;margin-bottom:20px">
+          <div style="padding:8px 16px;border-bottom:2px solid #111;margin-bottom:-2px;font-size:13px;font-weight:600;cursor:pointer">📁 Upload</div>
+          <div style="padding:8px 16px;color:#6b7280;font-size:13px;cursor:pointer">T Text</div>
+          <div style="padding:8px 16px;color:#6b7280;font-size:13px;cursor:pointer">😀 Emoji</div>
+          <div style="padding:8px 16px;color:#6b7280;font-size:13px;cursor:pointer">✏️ Draw</div>
+        </div>
+
+        <!-- 탭 콘텐츠 (Upload 탭 예시) -->
+        <div style="border:2px dashed #d1d5db;border-radius:12px;padding:40px;text-align:center;background:#fafafa">
+          <div style="font-size:32px;margin-bottom:8px">☁️</div>
+          <p style="margin:0 0 12px;font-size:14px;color:#374151;font-weight:500">Drop image here</p>
+          <p style="margin:0;font-size:12px;color:#9ca3af">PNG, JPG, SVG, WebP — any size</p>
+          <button style="margin-top:16px;padding:8px 20px;background:#111;color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer">Browse file</button>
+        </div>
+      </div>
+
+      <!-- Right: 미리보기 + 다운로드 -->
+      <div style="width:200px;flex-shrink:0">
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:20px;text-align:center">
+          <p style="font-size:12px;color:#6b7280;margin:0 0 12px;text-transform:uppercase;letter-spacing:.05em">Preview</p>
+          <!-- 미리보기 크기들 -->
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:16px">
+            <div style="display:flex;align-items:center;gap:10px;width:100%">
+              <div style="width:32px;height:32px;border:1px solid #e5e7eb;border-radius:4px;background:#fff;flex-shrink:0"></div>
+              <span style="font-size:11px;color:#9ca3af">32×32</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;width:100%">
+              <div style="width:16px;height:16px;border:1px solid #e5e7eb;border-radius:2px;background:#fff;flex-shrink:0"></div>
+              <span style="font-size:11px;color:#9ca3af">16×16</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;width:100%">
+              <div style="width:48px;height:48px;border:1px solid #e5e7eb;border-radius:6px;background:#fff;flex-shrink:0"></div>
+              <span style="font-size:11px;color:#9ca3af">48×48</span>
+            </div>
+          </div>
+          <!-- 다운로드 버튼 -->
+          <button style="width:100%;padding:10px;background:#111;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">⬇ Download .ico</button>
+        </div>
+
+        <!-- 브라우저 탭 프리뷰 -->
+        <div style="margin-top:12px;background:#f3f4f6;border-radius:8px;padding:10px 12px">
+          <p style="font-size:11px;color:#6b7280;margin:0 0 6px">Browser tab preview</p>
+          <div style="background:#fff;border-radius:6px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:11px;border:1px solid #e5e7eb">
+            <div style="width:14px;height:14px;background:#e5e7eb;border-radius:2px"></div>
+            <span style="color:#374151">My Website</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

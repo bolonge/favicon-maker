@@ -1,0 +1,12 @@
+{"type":"server-started","port":58897,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:58897","screen_dir":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/content","state_dir":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/state"}
+{"type":"screen-added","file":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/content/core-feature.html"}
+{"source":"user-event","type":"click","text":"A\n    \n      이미지 업로드\n      PNG/JPG/SVG 파일을 올리면 파비콘 크기로 변환 · 자르기","choice":"upload","id":null,"timestamp":1776926613142}
+{"source":"user-event","type":"click","text":"B\n    \n      텍스트 / 이니셜\n      글자, 폰트, 배경색을 골라 텍스트 기반 파비콘 생성","choice":"text","id":null,"timestamp":1776926620413}
+{"source":"user-event","type":"click","text":"C\n    \n      이모지\n      이모지 하나를 골라 즉시 파비콘으로 변환","choice":"emoji","id":null,"timestamp":1776926622972}
+{"source":"user-event","type":"click","text":"D\n    \n      직접 그리기 (Canvas)\n      간단한 픽셀 에디터 / 드로잉 캔버스로 직접 그리기","choice":"canvas","id":null,"timestamp":1776926624939}
+{"type":"screen-added","file":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/content/design-style.html"}
+{"source":"user-event","type":"click","text":"A\n    \n      미니멀 / 클린\n      흰 배경, 여백 충분, 심플한 UI — Vercel, Linear 느낌","choice":"minimal","id":null,"timestamp":1776926782534}
+{"type":"screen-added","file":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/content/waiting-1.html"}
+{"type":"screen-added","file":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/content/layout.html"}
+{"type":"screen-added","file":"/Users/gubonhong/Documents/dev/faviconmaker/.superpowers/brainstorm/57773-1776926554/content/waiting-2.html"}
+{"type":"server-stopped","reason":"idle timeout"}

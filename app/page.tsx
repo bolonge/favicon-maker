@@ -20,17 +20,24 @@ const TABS: { id: Tab; label: string }[] = [
 export default function Home() {
   const [activeTab, setActiveTab] = useState<Tab>('upload')
   const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement | null>(null)
+  const [canvasVersion, setCanvasVersion] = useState(0)
 
   function handleTabChange(tab: Tab) {
     if (tab === activeTab) return
     setActiveTab(tab)
     setSourceCanvas(null)
+    setCanvasVersion(0)
   }
 
-  const onCanvasReady = useCallback(
-    (canvas: HTMLCanvasElement) => setSourceCanvas(canvas),
-    []
-  )
+  function handleReset() {
+    setSourceCanvas(null)
+    setCanvasVersion(0)
+  }
+
+  const onCanvasReady = useCallback((canvas: HTMLCanvasElement) => {
+    setSourceCanvas(canvas)
+    setCanvasVersion((v) => v + 1)
+  }, [])
 
   return (
     <div className="min-h-screen bg-white">
@@ -93,10 +100,21 @@ export default function Home() {
           {/* Right: Preview + Download */}
           <div className="w-full sm:w-72 flex-shrink-0 rounded-xl border border-neutral-200 bg-white p-5 flex flex-col gap-6">
             <div>
-              <p className="mb-4 text-xs font-semibold text-neutral-500 uppercase tracking-wide">
-                Preview
-              </p>
-              <Preview sourceCanvas={sourceCanvas} />
+              <div className="flex items-center justify-between mb-4">
+                <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">
+                  Preview
+                </p>
+                {sourceCanvas && (
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="text-xs text-neutral-400 hover:text-neutral-600 transition-colors"
+                  >
+                    Reset
+                  </button>
+                )}
+              </div>
+              <Preview sourceCanvas={sourceCanvas} version={canvasVersion} />
             </div>
             <div className="pt-2 border-t border-neutral-100">
               <DownloadButton sourceCanvas={sourceCanvas} />

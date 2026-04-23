@@ -39,6 +39,8 @@ export default function UploadTab({ onCanvasReady }: UploadTabProps) {
       drawImageToCanvas(img, canvas, 48)
       onCanvasReady(canvas)
       revoke()
+      // Reset input so the same file can be re-selected
+      if (inputRef.current) inputRef.current.value = ''
     }
     img.onerror = () => {
       if (mountedRef.current) setError('Failed to load image.')
