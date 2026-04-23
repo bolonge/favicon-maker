@@ -129,24 +129,23 @@ export default function Preview({ sourceCanvas }: PreviewProps) {
   const ref48 = useRef<HTMLCanvasElement | null>(null)
   const tabRef = useRef<HTMLCanvasElement | null>(null)
 
-  const refs: Record<PreviewSize, React.RefObject<HTMLCanvasElement | null>> = {
+  const refsMap = useRef<Record<PreviewSize, React.RefObject<HTMLCanvasElement | null>>>({
     16: ref16,
     32: ref32,
     48: ref48,
-  }
+  })
 
   useEffect(() => {
     if (!sourceCanvas) return
 
     for (const size of SIZES) {
-      const target = refs[size].current
+      const target = refsMap.current[size].current
       if (target) drawToCanvas(sourceCanvas, target, size)
     }
 
-    // Tab preview also uses 16×16
     const tabTarget = tabRef.current
     if (tabTarget) drawToCanvas(sourceCanvas, tabTarget, 16)
-  }, [sourceCanvas]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sourceCanvas])
 
   const hasSource = sourceCanvas !== null
 
@@ -162,7 +161,7 @@ export default function Preview({ sourceCanvas }: PreviewProps) {
             <SizePreview
               key={size}
               size={size}
-              canvasRef={refs[size]}
+              canvasRef={refsMap.current[size]}
               hasSource={hasSource}
             />
           ))}

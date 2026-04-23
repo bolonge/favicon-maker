@@ -10,12 +10,14 @@ interface DownloadButtonProps {
 export default function DownloadButton({ sourceCanvas }: DownloadButtonProps) {
   const [clicked, setClicked] = useState(false)
 
+  const [error, setError] = useState<string | null>(null)
+
   function handleDownload() {
-    if (!sourceCanvas) return
+    if (!sourceCanvas || clicked) return
 
     setClicked(true)
+    setError(null)
 
-    // generateIco is synchronous; wrap in a try/finally for safety
     try {
       const blob = generateIco(sourceCanvas)
       const url = URL.createObjectURL(blob)
@@ -29,15 +31,18 @@ export default function DownloadButton({ sourceCanvas }: DownloadButtonProps) {
       document.body.removeChild(anchor)
 
       URL.revokeObjectURL(url)
+    } catch (err) {
+      setError('Failed to generate favicon. Please try again.')
+      console.error('generateIco failed:', err)
     } finally {
-      // Reset the visual feedback after a short delay
       setTimeout(() => setClicked(false), 600)
     }
   }
 
-  const disabled = sourceCanvas === null
+  const disabled = sourceCanvas === null || clicked
 
   return (
+    <>
     <button
       type="button"
       onClick={handleDownload}
@@ -71,5 +76,9 @@ export default function DownloadButton({ sourceCanvas }: DownloadButtonProps) {
       </svg>
       {clicked ? 'Downloading…' : 'Download .ico'}
     </button>
+    {error && (
+      <p className="mt-2 text-xs text-red-500">{error}</p>
+    )}
+    </>
   )
 }
