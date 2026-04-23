@@ -1,0 +1,175 @@
+'use client'
+
+import { useRef, useState, useEffect, MouseEvent } from 'react'
+
+interface DrawTabProps {
+  onCanvasReady: (canvas: HTMLCanvasElement) => void
+}
+
+const CANVAS_SIZE = 48
+const DISPLAY_SIZE = 240
+const SCALE = DISPLAY_SIZE / CANVAS_SIZE // 5
+
+export default function DrawTab({ onCanvasReady }: DrawTabProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [color, setColor] = useState('#111111')
+  const [eraser, setEraser] = useState(false)
+  const [showGrid, setShowGrid] = useState(false)
+  const isDrawing = useRef(false)
+
+  // Initialize canvas on mount
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE)
+    onCanvasReady(canvas)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function getPixelPos(e: MouseEvent<HTMLCanvasElement>): { x: number; y: number } {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = Math.floor(((e.clientX - rect.left) / DISPLAY_SIZE) * CANVAS_SIZE)
+    const y = Math.floor(((e.clientY - rect.top) / DISPLAY_SIZE) * CANVAS_SIZE)
+    return {
+      x: Math.max(0, Math.min(CANVAS_SIZE - 1, x)),
+      y: Math.max(0, Math.min(CANVAS_SIZE - 1, y)),
+    }
+  }
+
+  function paintPixel(e: MouseEvent<HTMLCanvasElement>) {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const { x, y } = getPixelPos(e)
+    ctx.fillStyle = eraser ? '#ffffff' : color
+    ctx.fillRect(x, y, 1, 1)
+  }
+
+  function handleMouseDown(e: MouseEvent<HTMLCanvasElement>) {
+    isDrawing.current = true
+    paintPixel(e)
+  }
+
+  function handleMouseMove(e: MouseEvent<HTMLCanvasElement>) {
+    if (!isDrawing.current) return
+    paintPixel(e)
+  }
+
+  function handleMouseUp() {
+    if (!isDrawing.current) return
+    isDrawing.current = false
+    const canvas = canvasRef.current
+    if (canvas) onCanvasReady(canvas)
+  }
+
+  function handleMouseLeave() {
+    if (isDrawing.current) {
+      isDrawing.current = false
+      const canvas = canvasRef.current
+      if (canvas) onCanvasReady(canvas)
+    }
+  }
+
+  function handleClear() {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.fillStyle = '#ffffff'
+    ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE)
+    onCanvasReady(canvas)
+  }
+
+  // Generate grid lines as a repeating CSS background
+  const gridStyle = showGrid
+    ? {
+        backgroundImage: `repeating-linear-gradient(to right, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1px, transparent 1px, transparent ${SCALE}px),
+          repeating-linear-gradient(to bottom, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1px, transparent 1px, transparent ${SCALE}px)`,
+        backgroundSize: `${SCALE}px ${SCALE}px`,
+      }
+    : {}
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Drawing canvas */}
+      <div className="relative inline-block" style={{ width: DISPLAY_SIZE, height: DISPLAY_SIZE }}>
+        <canvas
+          ref={canvasRef}
+          width={CANVAS_SIZE}
+          height={CANVAS_SIZE}
+          style={{
+            width: DISPLAY_SIZE,
+            height: DISPLAY_SIZE,
+            imageRendering: 'pixelated',
+            cursor: eraser ? 'cell' : 'crosshair',
+          }}
+          className="border border-gray-300 dark:border-gray-600 block"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onMouseLeave={handleMouseLeave}
+        />
+        {/* Grid overlay */}
+        {showGrid && (
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={gridStyle}
+          />
+        )}
+      </div>
+
+      {/* Controls */}
+      <div className="flex flex-wrap items-center gap-3">
+        {/* Color picker */}
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Color</label>
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => { setColor(e.target.value); setEraser(false) }}
+            className="h-9 w-12 cursor-pointer rounded border border-gray-300 p-0.5 dark:border-gray-600"
+          />
+        </div>
+
+        {/* Eraser toggle */}
+        <button
+          type="button"
+          onClick={() => setEraser((v) => !v)}
+          className={`rounded-md border px-3 py-1.5 text-sm transition-colors
+            ${eraser
+              ? 'border-orange-500 bg-orange-500 text-white'
+              : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+            }`}
+        >
+          {eraser ? 'Eraser ON' : 'Eraser'}
+        </button>
+
+        {/* Grid toggle */}
+        <button
+          type="button"
+          onClick={() => setShowGrid((v) => !v)}
+          className={`rounded-md border px-3 py-1.5 text-sm transition-colors
+            ${showGrid
+              ? 'border-purple-500 bg-purple-600 text-white'
+              : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'
+            }`}
+        >
+          {showGrid ? 'Grid ON' : 'Grid'}
+        </button>
+
+        {/* Clear button */}
+        <button
+          type="button"
+          onClick={handleClear}
+          className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+  )
+}
