@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import UploadTab from '../components/tabs/UploadTab'
 import TextTab from '../components/tabs/TextTab'
 import EmojiTab from '../components/tabs/EmojiTab'
@@ -22,11 +22,15 @@ export default function Home() {
   const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement | null>(null)
 
   function handleTabChange(tab: Tab) {
+    if (tab === activeTab) return
     setActiveTab(tab)
     setSourceCanvas(null)
   }
 
-  const onCanvasReady = (canvas: HTMLCanvasElement) => setSourceCanvas(canvas)
+  const onCanvasReady = useCallback(
+    (canvas: HTMLCanvasElement) => setSourceCanvas(canvas),
+    []
+  )
 
   return (
     <div className="min-h-screen bg-white">
@@ -65,7 +69,7 @@ export default function Home() {
                     type="button"
                     onClick={() => handleTabChange(tab.id)}
                     className={[
-                      'flex-1 px-4 py-3 text-sm transition-colors focus:outline-none',
+                      'flex-1 px-4 py-3 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-inset',
                       isActive
                         ? 'font-semibold text-neutral-900 border-b-2 border-neutral-900 -mb-px'
                         : 'font-normal text-neutral-400 hover:text-neutral-600',
