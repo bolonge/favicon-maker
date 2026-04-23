@@ -157,14 +157,9 @@ export default function Preview({ sourceCanvas }: PreviewProps) {
           Size Preview
         </p>
         <div className="flex items-end gap-6">
-          {SIZES.map((size) => (
-            <SizePreview
-              key={size}
-              size={size}
-              canvasRef={refsMap.current[size]}
-              hasSource={hasSource}
-            />
-          ))}
+          <SizePreview size={16} canvasRef={ref16} hasSource={hasSource} />
+          <SizePreview size={32} canvasRef={ref32} hasSource={hasSource} />
+          <SizePreview size={48} canvasRef={ref48} hasSource={hasSource} />
         </div>
       </div>
 
